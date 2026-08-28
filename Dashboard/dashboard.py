@@ -2,6 +2,7 @@ import pandas as pd
 import numpy as np
 import streamlit as st
 import matplotlib.pyplot as plt
+import geopandas as gpd
 import glob
 
 # =========================
@@ -366,84 +367,56 @@ st.subheader("Geographical Distribution of Average PM2.5")
 
 station_location = pd.DataFrame({
     "station": [
-        "Aotizhongxin",
-        "Changping",
-        "Dingling",
-        "Dongsi",
-        "Guanyuan",
-        "Huairou",
-        "Nongzhanguan",
-        "Shunyi",
-        "Tiantan",
-        "Wanliu",
-        "Wanshouxigong"
+        "Aotizhongxin", "Changping", "Dingling",
+        "Dongsi", "Guanyuan", "Huairou",
+        "Nongzhanguan", "Shunyi", "Tiantan",
+        "Wanliu", "Wanshouxigong"
     ],
     "latitude": [
-        39.982,
-        40.217,
-        40.292,
-        39.929,
-        39.929,
-        40.328,
-        39.937,
-        40.127,
-        39.886,
-        39.987,
-        39.878
+        39.982, 40.217, 40.292, 39.929, 39.929,
+        40.328, 39.937, 40.127, 39.886, 39.987, 39.878
     ],
     "longitude": [
-        116.397,
-        116.230,
-        116.220,
-        116.417,
-        116.339,
-        116.628,
-        116.461,
-        116.655,
-        116.407,
-        116.287,
-        116.352
+        116.397, 116.230, 116.220, 116.417, 116.339,
+        116.628, 116.461, 116.655, 116.407, 116.287, 116.352
     ]
 })
 
 geo_df = (
-    filtered_df
-    .groupby("station")["PM2.5"]
+    filtered_df.groupby("station")["PM2.5"]
     .mean()
     .reset_index()
-    .merge(
-        station_location,
-        on="station",
-        how="left"
-    )
+    .merge(station_location, on="station", how="left")
+)
+
+geo_gdf = gpd.GeoDataFrame(
+    geo_df,
+    geometry=gpd.points_from_xy(
+        geo_df["longitude"],
+        geo_df["latitude"]
+    ),
+    crs="EPSG:4326"
 )
 
 fig, ax = plt.subplots(figsize=(10, 7))
 
-scatter = ax.scatter(
-    geo_df["longitude"],
-    geo_df["latitude"],
-    c=geo_df["PM2.5"],
-    s=150
+geo_gdf.plot(
+    ax=ax,
+    column="PM2.5",
+    legend=True,
+    markersize=100
 )
 
-for _, row in geo_df.iterrows():
-    ax.text(
-        row["longitude"],
-        row["latitude"],
+for _, row in geo_gdf.iterrows():
+    ax.annotate(
         row["station"],
+        (row["longitude"], row["latitude"]),
+        xytext=(5, 5),
+        textcoords="offset points",
         fontsize=8
     )
 
-plt.colorbar(
-    scatter,
-    label="Average PM2.5 (µg/m³)"
-)
-
-ax.set_title(
-    "Geographical Distribution of Average PM2.5"
-)
-
+ax.set_title("Geographical Distribution of Average PM2.5")
 ax.set_xlabel("Longitude")
 ax.set_ylabel("Latitude")
 
