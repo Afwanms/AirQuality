@@ -113,10 +113,19 @@ airquality/
 │   └── dashboard.py
 │
 ├── air-quality-data/
-│   ├── ...
-│   └── ...
+│   ├── air-quality-aotizhongxin.csv
+│   ├── air-quality-changping.csv
+│   ├── air-quality-dingling.csv
+│   ├── air-quality-dongsi.csv
+│   ├── air-quality-guanyuan.csv
+│   ├── air-quality-huairou.csv
+│   ├── air-quality-nongzhanguan.csv
+│   ├── air-quality-shunyi.csv
+│   ├── air-quality-tiantan.csv
+│   ├── air-quality-wanliu.csv
+│   └── air-quality-wanshouxigong.csv
 │
-├── notebook.ipynb
+├── Proyek_Analisis_Data.ipynb
 ├── README.md
 ├── requirements.txt
 └── url.txt
