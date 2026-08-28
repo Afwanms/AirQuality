@@ -358,15 +358,108 @@ result_q5 = pd.DataFrame({
 
 st.dataframe(result_q5)
 
+# =========================
+# GEOSPATIAL ANALYSIS
+# =========================
+
+st.subheader("Geographical Distribution of Average PM2.5")
+
+station_location = pd.DataFrame({
+    "station": [
+        "Aotizhongxin",
+        "Changping",
+        "Dingling",
+        "Dongsi",
+        "Guanyuan",
+        "Huairou",
+        "Nongzhanguan",
+        "Shunyi",
+        "Tiantan",
+        "Wanliu",
+        "Wanshouxigong"
+    ],
+    "latitude": [
+        39.982,
+        40.217,
+        40.292,
+        39.929,
+        39.929,
+        40.328,
+        39.937,
+        40.127,
+        39.886,
+        39.987,
+        39.878
+    ],
+    "longitude": [
+        116.397,
+        116.230,
+        116.220,
+        116.417,
+        116.339,
+        116.628,
+        116.461,
+        116.655,
+        116.407,
+        116.287,
+        116.352
+    ]
+})
+
+geo_df = (
+    filtered_df
+    .groupby("station")["PM2.5"]
+    .mean()
+    .reset_index()
+    .merge(
+        station_location,
+        on="station",
+        how="left"
+    )
+)
+
+fig, ax = plt.subplots(figsize=(10, 7))
+
+scatter = ax.scatter(
+    geo_df["longitude"],
+    geo_df["latitude"],
+    c=geo_df["PM2.5"],
+    s=150
+)
+
+for _, row in geo_df.iterrows():
+    ax.text(
+        row["longitude"],
+        row["latitude"],
+        row["station"],
+        fontsize=8
+    )
+
+plt.colorbar(
+    scatter,
+    label="Average PM2.5 (µg/m³)"
+)
+
+ax.set_title(
+    "Geographical Distribution of Average PM2.5"
+)
+
+ax.set_xlabel("Longitude")
+ax.set_ylabel("Latitude")
+
+plt.tight_layout()
+
+st.pyplot(fig)
+
 st.subheader("Key Findings")
 
 st.markdown(
     f"""
     - **{highest_station}** memiliki rata-rata PM2.5 tertinggi.
-    - Konsentrasi PM2.5 tertinggi berdasarkan jam terjadi pada
-      **{highest_hour:02d}:00**.
-    - PM2.5 menunjukkan kecenderungan lebih tinggi pada kondisi
-      temperatur yang lebih rendah.
+    - Konsentrasi PM2.5 tertinggi berdasarkan jam terjadi pada **{highest_hour:02d}:00**.
+    - PM2.5 menunjukkan kecenderungan lebih tinggi pada kondisi temperatur yang lebih rendah.
     - PM2.5 cenderung lebih rendah ketika kecepatan angin meningkat.
+    - Polutan dominan berbeda antar station.
+    - Konsentrasi PM2.5 menunjukkan variasi antar lokasi monitoring station.
     """
 )
