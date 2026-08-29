@@ -75,10 +75,13 @@ all_df["wind_group"] = pd.cut(
 # =========================
 
 st.title("🌫️ Air Quality Analytics Dashboard")
+
 st.markdown(
     """
     Explore air quality patterns across monitoring stations
     in Beijing based on PM2.5 and other air pollutants.
+
+    **Analysis Period:** March 2013 - February 2017
     """
 )
 
