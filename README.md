@@ -148,12 +148,12 @@ python -m venv .venv
 
 Aktifkan virtual environment pada Windows:
 ```bash
-python -m venv .venv
+.venv\Scripts\activate
 ```
 
 ### 3. Install Dependencies
 ```bash
-.venv\Scripts\activate
+pip install -r requirements.txt
 ```
 
 ### 4. Menjalankan Dashboard
