@@ -11,11 +11,11 @@ Hasil analisis kemudian divisualisasikan melalui dashboard interaktif menggunaka
 
 Analisis dilakukan untuk menjawab beberapa pertanyaan berikut:
 
-1. Stasiun pemantauan mana yang memiliki rata-rata konsentrasi PM2.5 tertinggi?
-2. Pada jam berapa rata-rata konsentrasi PM2.5 paling tinggi?
-3. Bagaimana konsentrasi PM2.5 pada kelompok temperatur yang berbeda?
-4. Bagaimana konsentrasi PM2.5 pada kelompok kecepatan angin yang berbeda?
-5. Bagaimana perbandingan konsentrasi relatif berbagai polutan pada setiap stasiun?
+1. Selama periode Maret 2013 hingga Februari 2017, stasiun pemantauan mana yang memiliki rata-rata konsentrasi PM2.5 tertinggi?
+2. Selama periode Maret 2013 hingga Februari 2017, pada jam berapa konsentrasi rata-rata PM2.5 mencapai tingkat tertinggi?
+3. Selama periode Maret 2013 hingga Februari 2017, bagaimana pola rata-rata konsentrasi PM2.5 pada berbagai kelompok temperatur?
+4. Selama periode Maret 2013 hingga Februari 2017, bagaimana pola rata-rata konsentrasi PM2.5 pada berbagai kelompok kecepatan angin?
+5. Selama periode Maret 2013 hingga Februari 2017, polutan apa yang memiliki konsentrasi relatif paling tinggi di masing-masing stasiun pemantauan?
 
 
 ## Tahapan Analisis
